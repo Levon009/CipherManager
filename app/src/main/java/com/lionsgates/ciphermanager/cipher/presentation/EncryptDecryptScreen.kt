@@ -92,10 +92,8 @@ fun EncryptDecryptScreen() {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
-                .padding(bottom = 75.dp)
                 .fillMaxSize()
                 .padding(paddingValues)
-                .background(Color.Black)
         ) {
             OutlinedTextField(
                 value = encryptedText,
@@ -105,6 +103,12 @@ fun EncryptDecryptScreen() {
                 label = {
                     Text(
                         text = "Enter your text",
+                        fontFamily = FontFamily.Serif
+                    )
+                },
+                placeholder = {
+                    Text(
+                        text = "Text",
                         fontFamily = FontFamily.Serif
                     )
                 },
@@ -123,7 +127,7 @@ fun EncryptDecryptScreen() {
                 horizontalArrangement = Arrangement.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp)
+                    .padding(15.dp)
             ) {
                 ElevatedButton(
                     onClick = {
@@ -135,13 +139,8 @@ fun EncryptDecryptScreen() {
                                 file.createNewFile()
                             }
                             val fos = FileOutputStream(file)
-                            decryptedText = cipherManager.encrypt(
-                                bytes,
-                                fos
-                            ).decodeToString()
+                            encryptedText = cipherManager.encrypt(bytes, fos).decodeToString()
                             isEncrypted = true
-                        } else {
-                            Toast.makeText(context, "Security exception!!!", Toast.LENGTH_SHORT).show()
                         }
                     }
                 ) {
@@ -159,7 +158,7 @@ fun EncryptDecryptScreen() {
                     onClick = {
                         keyboardController?.hide()
                         val file = File(context.applicationContext.filesDir, "LionSecret.txt")
-                        encryptedText = cipherManager
+                        decryptedText = cipherManager
                             .decrypt(FileInputStream(file))
                             .decodeToString()
                     }
@@ -169,7 +168,7 @@ fun EncryptDecryptScreen() {
                         contentDescription = "Add",
                     )
                     Text(
-                        text = "Decrypt",
+                        text = "decrypt",
                         fontFamily = FontFamily.Serif
                     )
                 }
@@ -177,7 +176,16 @@ fun EncryptDecryptScreen() {
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = decryptedText,
-                color = Color.White,
+                color = Color.Black,
+                style = MaterialTheme.typography.titleMedium,
+                fontFamily = FontFamily.Serif,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                text = encryptedText,
+                color = Color.Black,
                 style = MaterialTheme.typography.titleMedium,
                 fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.SemiBold,
